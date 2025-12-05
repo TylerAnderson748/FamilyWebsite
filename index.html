@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Family Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">🏠</span>
+            <span class="brand-text">Family Hub</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#calendar" class="nav-link">Calendar</a></li>
+            <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <li><a href="#todos" class="nav-link">To-Do</a></li>
+            <li><a href="#recipes" class="nav-link">Recipes</a></li>
+        </ul>
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Our Family Hub! 🎉</h1>
+            <p class="hero-subtitle">Your one-stop place for family fun and coordination</p>
+            <div class="family-stats">
+                <div class="stat-card">
+                    <span class="stat-icon">📅</span>
+                    <span class="stat-number" id="upcoming-events">0</span>
+                    <span class="stat-label">Upcoming Events</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">✅</span>
+                    <span class="stat-number" id="completed-tasks">0</span>
+                    <span class="stat-label">Tasks Done</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📸</span>
+                    <span class="stat-number" id="photo-count">0</span>
+                    <span class="stat-label">Memories</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">🍳</span>
+                    <span class="stat-number" id="recipe-count">0</span>
+                    <span class="stat-label">Recipes</span>
+                </div>
+            </div>
+        </div>
+        <div class="announcement-board">
+            <h3>📢 Family Announcements</h3>
+            <div class="announcements" id="announcements">
+                <div class="announcement">
+                    <p>Welcome to our new family website! Add events, photos, and more!</p>
+                    <small>- Family Admin</small>
+                </div>
+            </div>
+            <div class="add-announcement">
+                <input type="text" id="new-announcement" placeholder="Add a new announcement...">
+                <button onclick="addAnnouncement()">Post</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section id="calendar" class="section">
+        <h2 class="section-title">📅 Family Calendar</h2>
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button class="cal-nav" onclick="changeMonth(-1)">◀</button>
+                <h3 id="current-month">December 2024</h3>
+                <button class="cal-nav" onclick="changeMonth(1)">▶</button>
+            </div>
+            <div class="calendar-grid">
+                <div class="day-header">Sun</div>
+                <div class="day-header">Mon</div>
+                <div class="day-header">Tue</div>
+                <div class="day-header">Wed</div>
+                <div class="day-header">Thu</div>
+                <div class="day-header">Fri</div>
+                <div class="day-header">Sat</div>
+                <div id="calendar-days"></div>
+            </div>
+            <div class="event-form">
+                <h4>Add New Event</h4>
+                <input type="date" id="event-date">
+                <input type="text" id="event-title" placeholder="Event title...">
+                <select id="event-color">
+                    <option value="#FF6B6B">🔴 Red</option>
+                    <option value="#4ECDC4">🟢 Teal</option>
+                    <option value="#45B7D1">🔵 Blue</option>
+                    <option value="#96CEB4">🟢 Green</option>
+                    <option value="#FFEAA7">🟡 Yellow</option>
+                    <option value="#DDA0DD">🟣 Purple</option>
+                </select>
+                <button onclick="addEvent()">Add Event</button>
+            </div>
+            <div class="upcoming-events">
+                <h4>Upcoming Events</h4>
+                <div id="event-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <h2 class="section-title">📸 Family Gallery</h2>
+        <div class="gallery-controls">
+            <input type="file" id="photo-upload" accept="image/*" multiple style="display: none;">
+            <button onclick="document.getElementById('photo-upload').click()" class="upload-btn">
+                📷 Add Photos
+            </button>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+            <!-- Sample placeholder photos -->
+            <div class="gallery-item placeholder">
+                <div class="placeholder-content">
+                    <span>📷</span>
+                    <p>Add your first photo!</p>
+                </div>
+            </div>
+        </div>
+        <!-- Photo Modal -->
+        <div id="photo-modal" class="modal">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <img id="modal-image" src="" alt="Full size photo">
+            <div class="modal-caption" id="modal-caption"></div>
+        </div>
+    </section>
+
+    <!-- To-Do Section -->
+    <section id="todos" class="section">
+        <h2 class="section-title">✅ Family To-Do List</h2>
+        <div class="todo-container">
+            <div class="todo-input">
+                <input type="text" id="new-todo" placeholder="Add a new task...">
+                <select id="todo-assignee">
+                    <option value="Everyone">Everyone</option>
+                    <option value="Mom">Mom</option>
+                    <option value="Dad">Dad</option>
+                    <option value="Kids">Kids</option>
+                </select>
+                <select id="todo-priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <button onclick="addTodo()">Add Task</button>
+            </div>
+            <div class="todo-filters">
+                <button class="filter-btn active" onclick="filterTodos('all')">All</button>
+                <button class="filter-btn" onclick="filterTodos('active')">Active</button>
+                <button class="filter-btn" onclick="filterTodos('completed')">Completed</button>
+            </div>
+            <ul class="todo-list" id="todo-list">
+                <!-- Todos will be added here -->
+            </ul>
+            <div class="todo-summary">
+                <span id="todo-count">0 tasks remaining</span>
+                <button onclick="clearCompleted()">Clear Completed</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipes Section -->
+    <section id="recipes" class="section">
+        <h2 class="section-title">🍳 Family Recipes</h2>
+        <div class="recipes-container">
+            <button class="add-recipe-btn" onclick="showRecipeForm()">+ Add New Recipe</button>
+
+            <div id="recipe-form" class="recipe-form" style="display: none;">
+                <h4>Add New Recipe</h4>
+                <input type="text" id="recipe-name" placeholder="Recipe name...">
+                <select id="recipe-category">
+                    <option value="breakfast">🍳 Breakfast</option>
+                    <option value="lunch">🥗 Lunch</option>
+                    <option value="dinner">🍽️ Dinner</option>
+                    <option value="dessert">🍰 Dessert</option>
+                    <option value="snack">🍿 Snack</option>
+                </select>
+                <textarea id="recipe-ingredients" placeholder="Ingredients (one per line)..."></textarea>
+                <textarea id="recipe-instructions" placeholder="Instructions..."></textarea>
+                <input type="text" id="recipe-author" placeholder="Recipe by...">
+                <div class="recipe-form-buttons">
+                    <button onclick="saveRecipe()">Save Recipe</button>
+                    <button onclick="hideRecipeForm()" class="cancel-btn">Cancel</button>
+                </div>
+            </div>
+
+            <div class="recipe-categories">
+                <button class="category-btn active" onclick="filterRecipes('all')">All</button>
+                <button class="category-btn" onclick="filterRecipes('breakfast')">🍳 Breakfast</button>
+                <button class="category-btn" onclick="filterRecipes('lunch')">🥗 Lunch</button>
+                <button class="category-btn" onclick="filterRecipes('dinner')">🍽️ Dinner</button>
+                <button class="category-btn" onclick="filterRecipes('dessert')">🍰 Dessert</button>
+                <button class="category-btn" onclick="filterRecipes('snack')">🍿 Snack</button>
+            </div>
+
+            <div class="recipes-grid" id="recipes-grid">
+                <!-- Sample recipe -->
+                <div class="recipe-card" data-category="dinner">
+                    <div class="recipe-emoji">🍝</div>
+                    <h4>Grandma's Spaghetti</h4>
+                    <span class="recipe-category-tag">Dinner</span>
+                    <p class="recipe-author">By: Grandma</p>
+                    <button onclick="viewRecipe(0)">View Recipe</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipe Detail Modal -->
+        <div id="recipe-modal" class="modal">
+            <div class="recipe-modal-content">
+                <span class="modal-close" onclick="closeRecipeModal()">&times;</span>
+                <h3 id="recipe-modal-title"></h3>
+                <div class="recipe-details">
+                    <div class="recipe-section">
+                        <h4>Ingredients</h4>
+                        <ul id="recipe-modal-ingredients"></ul>
+                    </div>
+                    <div class="recipe-section">
+                        <h4>Instructions</h4>
+                        <p id="recipe-modal-instructions"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with ❤️ for our family</p>
+        <p class="footer-year"></p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
